@@ -1,0 +1,62 @@
+settings:
+  tab-complete-filter: true
+  command-block: true
+  block-colon-commands: true
+
+groups:
+  default:
+    - spawn
+    - warp
+    - warps
+    - kit
+    - kits
+    - donate
+    - shop
+    - ah
+    - auc
+    - pay
+    - balance
+    - bal
+    - msg
+    - tell
+    - r
+    - reply
+    - tpa
+    - tpaccept
+    - tpdeny
+    - home
+    - sethome
+    - delhome
+    - clan
+    - rtp
+    - menu
+    - help
+    - rules
+    - tg
+    - discord
+    - promo
+  ice:
+    - hat
+    - workbench
+    - wb
+    - craft
+  blaze:
+    - enderchest
+    - ec
+    - feed
+  frost:
+    - repair
+    - fix
+    - heal
+  dragon:
+    - fly
+    - near
+    - ptime
+  phantom:
+    - nick
+    - pweather
+    - clear
+  astral:
+    - god
+    - invsee
+    - speed

@@ -1,0 +1,46 @@
+name: IceCommandWhiteList
+version: ${project.version}
+main: pluginsfix.icecommandwhitelist.IceCommandWhiteList
+api-version: '1.21'
+folia-supported: true
+author: pluginsfix
+description: Command whitelist, tab-complete filter, and rank-based command access plugin for Paper and Folia
+
+commands:
+  icwl:
+    description: Manage IceCommandWhiteList plugin
+    aliases:
+      - icecommandwhitelist
+    usage: /icwl <reload|list|add|remove>
+    permission: icecommandwhitelist.admin
+
+permissions:
+  icecommandwhitelist.admin:
+    description: Full administrative access and command whitelist bypass
+    default: op
+    children:
+      icecommandwhitelist.bypass: true
+  icecommandwhitelist.bypass:
+    description: Bypass command whitelist and tab-complete filtering
+    default: op
+  icecommandwhitelist.group.default:
+    description: Default command whitelist group
+    default: true
+  icecommandwhitelist.group.ice:
+    description: ICE rank command whitelist group
+    default: false
+  icecommandwhitelist.group.blaze:
+    description: BLAZE rank command whitelist group
+    default: false
+  icecommandwhitelist.group.frost:
+    description: FROST rank command whitelist group
+    default: false
+  icecommandwhitelist.group.dragon:
+    description: DRAGON rank command whitelist group
+    default: false
+  icecommandwhitelist.group.phantom:
+    description: PHANTOM rank command whitelist group
+    default: false
+  icecommandwhitelist.group.astral:
+    description: ASTRAL rank command whitelist group
+    default: false
