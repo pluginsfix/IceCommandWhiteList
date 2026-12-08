@@ -11,7 +11,7 @@ commands:
     description: Manage IceCommandWhiteList plugin
     aliases:
       - icecommandwhitelist
-    usage: /icwl <reload|list|add|remove>
+    usage: /icwl <reload|list|add|remove|notify>
     permission: icecommandwhitelist.admin
 
 permissions:
@@ -20,8 +20,12 @@ permissions:
     default: op
     children:
       icecommandwhitelist.bypass: true
+      icecommandwhitelist.notify: true
   icecommandwhitelist.bypass:
     description: Bypass command whitelist and tab-complete filtering
+    default: op
+  icecommandwhitelist.notify:
+    description: Receive notifications when players attempt blocked commands
     default: op
   icecommandwhitelist.group.default:
     description: Default command whitelist group

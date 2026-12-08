@@ -4,6 +4,7 @@ import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabCompleter;
+import org.bukkit.entity.Player;
 import pluginsfix.icecommandwhitelist.IceCommandWhiteList;
 import pluginsfix.icecommandwhitelist.config.MessageService;
 import pluginsfix.icecommandwhitelist.config.WhitelistConfig;
@@ -115,6 +116,15 @@ public final class WhitelistCommand implements CommandExecutor, TabCompleter {
                 }
                 return true;
             }
+            case "notify" -> {
+                if (!(sender instanceof Player player)) {
+                    messages.send(sender, "player-only");
+                    return true;
+                }
+                boolean enabled = plugin.toggleNotify(player.getUniqueId());
+                messages.send(player, enabled ? "notify-enabled" : "notify-disabled");
+                return true;
+            }
             default -> {
                 messages.send(sender, "usage");
                 return true;
@@ -128,7 +138,7 @@ public final class WhitelistCommand implements CommandExecutor, TabCompleter {
             return List.of();
         }
         if (args.length == 1) {
-            return filterPrefix(args[0], List.of("reload", "list", "add", "remove"));
+            return filterPrefix(args[0], List.of("reload", "list", "add", "remove", "notify"));
         }
         if (args.length == 2) {
             String sub = args[0].toLowerCase(Locale.ROOT);

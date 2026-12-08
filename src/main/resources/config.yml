@@ -2,6 +2,7 @@ settings:
   tab-complete-filter: true
   command-block: true
   block-colon-commands: true
+  notify-admins: true
 
 groups:
   default:

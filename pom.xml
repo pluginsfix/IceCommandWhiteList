@@ -6,7 +6,7 @@
 
     <groupId>pluginsfix.icecommandwhitelist</groupId>
     <artifactId>IceCommandWhiteList</artifactId>
-    <version>1.0.0</version>
+    <version>1.1.0</version>
     <packaging>jar</packaging>
 
     <name>IceCommandWhiteList</name>

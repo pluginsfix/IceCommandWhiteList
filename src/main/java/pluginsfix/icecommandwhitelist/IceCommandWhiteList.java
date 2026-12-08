@@ -10,11 +10,15 @@ import pluginsfix.icecommandwhitelist.config.WhitelistConfig;
 import pluginsfix.icecommandwhitelist.listener.CommandFilterListener;
 
 import java.io.File;
+import java.util.Set;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 
 public final class IceCommandWhiteList extends JavaPlugin {
 
     private final WhitelistConfig whitelistConfig = new WhitelistConfig();
     private final MessageService messageService = new MessageService();
+    private final Set<UUID> mutedNotifyAdmins = ConcurrentHashMap.newKeySet();
 
     @Override
     public void onEnable() {
@@ -24,7 +28,7 @@ public final class IceCommandWhiteList extends JavaPlugin {
         reloadPluginConfig();
 
         getServer().getPluginManager().registerEvents(
-                new CommandFilterListener(whitelistConfig, messageService),
+                new CommandFilterListener(this, whitelistConfig, messageService),
                 this
         );
 
@@ -47,6 +51,18 @@ public final class IceCommandWhiteList extends JavaPlugin {
         for (Player player : Bukkit.getOnlinePlayers()) {
             player.getScheduler().run(this, task -> player.updateCommands(), null);
         }
+    }
+
+    public boolean isNotifyMuted(UUID uuid) {
+        return mutedNotifyAdmins.contains(uuid);
+    }
+
+    public boolean toggleNotify(UUID uuid) {
+        if (mutedNotifyAdmins.remove(uuid)) {
+            return true;
+        }
+        mutedNotifyAdmins.add(uuid);
+        return false;
     }
 
     private void saveMessagesFile() {

@@ -21,12 +21,14 @@ public final class WhitelistConfig {
     private volatile boolean tabCompleteFilter;
     private volatile boolean commandBlock;
     private volatile boolean blockColonCommands;
+    private volatile boolean notifyAdmins;
     private volatile Map<String, Set<String>> groups = Map.of();
 
     public void reload(FileConfiguration config) {
         this.tabCompleteFilter = config.getBoolean("settings.tab-complete-filter");
         this.commandBlock = config.getBoolean("settings.command-block");
         this.blockColonCommands = config.getBoolean("settings.block-colon-commands");
+        this.notifyAdmins = config.getBoolean("settings.notify-admins");
 
         Map<String, Set<String>> loaded = new LinkedHashMap<>();
         ConfigurationSection section = config.getConfigurationSection("groups");
@@ -146,5 +148,9 @@ public final class WhitelistConfig {
 
     public boolean isBlockColonCommands() {
         return blockColonCommands;
+    }
+
+    public boolean isNotifyAdmins() {
+        return notifyAdmins;
     }
 }
